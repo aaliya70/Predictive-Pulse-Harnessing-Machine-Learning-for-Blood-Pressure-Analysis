@@ -1,0 +1,55 @@
+1. Make Predictions
+
+Assume your trained model is model and test features are X_test:
+
+# Predict target values for the test set
+y_pred = model.predict(X_test)
+
+2. Evaluate the Model
+
+Depending on whether it’s regression or classification, use appropriate metrics.
+
+A. For Regression Models (e.g., Random Forest Regressor, Decision Tree Regressor)
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Mean Squared Error
+mse = mean_squared_error(y_test, y_pred)
+print("Mean Squared Error:", mse)
+
+# R-squared score
+r2 = r2_score(y_test, y_pred)
+print("R-squared Score:", r2)
+
+B. For Classification Models (e.g., Logistic Regression, Decision Tree Classifier, Naive Bayes)
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Accuracy
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+# Confusion Matrix
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Detailed classification report
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+3. Optional: Visualize Predictions
+For Regression
+import matplotlib.pyplot as plt
+
+plt.scatter(y_test, y_pred)
+plt.xlabel("Actual Values")
+plt.ylabel("Predicted Values")
+plt.title("Actual vs Predicted")
+plt.show()
+
+For Classification
+import seaborn as sns
+
+# Confusion matrix heatmap
+sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, fmt="d", cmap="Blues")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix Heatmap")
+plt.show()

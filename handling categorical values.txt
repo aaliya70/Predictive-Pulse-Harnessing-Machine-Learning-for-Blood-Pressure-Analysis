@@ -1,0 +1,20 @@
+1. Checking categorical columns
+
+# Select categorical columns
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+print("Categorical columns:", categorical_cols)
+
+
+2. Handling missing values in categorical columns
+
+for col in categorical_cols:
+    data[col] = data[col].fillna(data[col].mode()[0])
+
+3. Encoding categorical values
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+for col in categorical_cols:
+    data[col] = le.fit_transform(data[col])
+

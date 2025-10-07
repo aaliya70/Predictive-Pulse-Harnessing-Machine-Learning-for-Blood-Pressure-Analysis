@@ -1,0 +1,37 @@
+# ----------------------------
+# Task: Visual Analysis
+# ----------------------------
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Plot distribution of numeric columns
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+
+for col in numeric_cols:
+    plt.figure(figsize=(8,4))
+    sns.histplot(data[col], kde=True, bins=30)
+    plt.title(f'Distribution of {col}')
+    plt.xlabel(col)
+    plt.ylabel('Frequency')
+    plt.show()
+
+# 2. Correlation heatmap
+plt.figure(figsize=(12,8))
+sns.heatmap(data[numeric_cols].corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap of Numeric Columns')
+plt.show()
+
+# 3. Count plots for categorical columns
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+
+for col in categorical_cols:
+    plt.figure(figsize=(8,4))
+    sns.countplot(x=col, data=data)
+    plt.title(f'Count Plot of {col}')
+    plt.xticks(rotation=45)
+    plt.show()
+
+# 4. Pairplot for numeric columns (optional, can be heavy if many rows)
+# sns.pairplot(data[numeric_cols])
+# plt.show()

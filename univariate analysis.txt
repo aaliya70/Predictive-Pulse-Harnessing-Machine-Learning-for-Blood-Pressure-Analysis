@@ -1,0 +1,47 @@
+# ----------------------------
+# Task: Univariate Analysis
+# ----------------------------
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Numeric columns analysis
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+
+for col in numeric_cols:
+    print(f"\n--- Analysis of {col} ---")
+    print("Mean:", data[col].mean())
+    print("Median:", data[col].median())
+    print("Mode:", data[col].mode()[0])
+    print("Standard Deviation:", data[col].std())
+    print("Minimum:", data[col].min())
+    print("Maximum:", data[col].max())
+    
+    # Plot histogram and boxplot
+    plt.figure(figsize=(12,4))
+    
+    plt.subplot(1,2,1)
+    sns.histplot(data[col], kde=True, bins=30)
+    plt.title(f'Histogram of {col}')
+    
+    plt.subplot(1,2,2)
+    sns.boxplot(x=data[col])
+    plt.title(f'Boxplot of {col}')
+    
+    plt.show()
+
+# 2. Categorical columns analysis
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+
+for col in categorical_cols:
+    print(f"\n--- Analysis of {col} ---")
+    print(data[col].value_counts())
+    print("\nPercentage distribution:")
+    print(data[col].value_counts(normalize=True)*100)
+    
+    # Plot countplot
+    plt.figure(figsize=(8,4))
+    sns.countplot(x=col, data=data)
+    plt.title(f'Count Plot of {col}')
+    plt.xticks(rotation=45)
+    plt.show()

@@ -1,0 +1,35 @@
+# ----------------------------
+# Task: Data Preparation
+# ----------------------------
+
+# 1. Check for missing values
+print("Missing values in each column:")
+print(data.isnull().sum())
+
+# 2. Handle missing values
+# For numeric columns, fill missing values with mean
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+for col in numeric_cols:
+    data[col] = data[col].fillna(data[col].mean())
+
+# For categorical columns, fill missing values with mode
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+for col in categorical_cols:
+    data[col] = data[col].fillna(data[col].mode()[0])
+
+# 3. Remove duplicate rows
+print("\nNumber of duplicate rows:", data.duplicated().sum())
+data = data.drop_duplicates()
+
+# 4. Convert data types if necessary
+# Example: convert a column to numeric
+# data['ColumnName'] = pd.to_numeric(data['ColumnName'], errors='coerce')
+
+# 5. Reset index after dropping rows
+data.reset_index(drop=True, inplace=True)
+
+# 6. Save cleaned data to a new CSV file
+data.to_csv("cleaned_data.csv", index=False)
+
+print("\nData preparation complete. Cleaned data saved as 'cleaned_data.csv'.")
+print("Final shape of dataset:", data.shape)

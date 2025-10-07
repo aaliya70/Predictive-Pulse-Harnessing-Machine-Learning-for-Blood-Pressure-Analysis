@@ -1,0 +1,73 @@
+1. Install Flask
+pip install flask
+
+2. Project Structure
+project_folder/
+│
+├── app.py                # Flask application
+├── best_model.pkl        # Your saved model
+└── templates/
+    └── index.html        # HTML form for input
+
+3. Flask Application (app.py)
+from flask import Flask, request, render_template
+import joblib
+import pandas as pd
+
+# Load the saved model
+model = joblib.load("best_model.pkl")
+
+# Initialize Flask app
+app = Flask(__name__)
+
+# Home route
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+# Prediction route
+@app.route('/predict', methods=['POST'])
+def predict():
+    try:
+        # Get data from form
+        input_data = [float(x) for x in request.form.values()]  # Adjust based on your features
+        features = pd.DataFrame([input_data], columns=['feature1','feature2','feature3'])  # Replace with your column names
+
+        # Make prediction
+        prediction = model.predict(features)[0]
+
+        return render_template('index.html', prediction_text=f'Predicted Value: {prediction}')
+    except Exception as e:
+        return render_template('index.html', prediction_text=f'Error: {str(e)}')
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+4. Simple HTML Form (templates/index.html)
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Prediction</title>
+</head>
+<body>
+    <h2>Enter Feature Values:</h2>
+    <form action="/predict" method="post">
+        Feature1: <input type="text" name="feature1"><br>
+        Feature2: <input type="text" name="feature2"><br>
+        Feature3: <input type="text" name="feature3"><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
+
+5. Run the Application
+python app.py
+
+
+Open your browser and go to: http://127.0.0.1:5000/
+
+Enter feature values in the form → click Predict → see the model’s prediction.

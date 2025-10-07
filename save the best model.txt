@@ -1,0 +1,31 @@
+1. Import Library
+import joblib
+
+2. Identify the Best Model
+
+Assume you have a dictionary of trained models with their evaluation metric scores:
+
+# Example: model performance dictionary
+model_results = {
+    "Linear Regression": {"model": lr_model, "R2": 0.85},
+    "Random Forest": {"model": rf_model, "R2": 0.92},
+    "Decision Tree": {"model": dt_model, "R2": 0.88}
+}
+
+# Find the best model based on R2 (for regression) or Accuracy (for classification)
+best_model_name = max(model_results, key=lambda x: model_results[x]["R2"])
+best_model = model_results[best_model_name]["model"]
+
+print("Best Model:", best_model_name)
+
+3. Save the Best Model
+# Save model to file
+joblib.dump(best_model, "best_model.pkl")
+print("Best model saved as 'best_model.pkl'")
+
+4. Load the Saved Model (Later Use)
+# Load model from file
+loaded_model = joblib.load("best_model.pkl")
+
+# Predict using loaded model
+y_pred = loaded_model.predict(X_test)

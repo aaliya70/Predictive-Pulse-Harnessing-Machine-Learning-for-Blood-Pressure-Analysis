@@ -1,0 +1,28 @@
+# Task: Read the CSV data and explore it
+
+# Read the CSV file
+data = pd.read_csv("data.csv") 
+
+# Show the first 5 rows
+print("First 5 rows of the dataset:")
+print(data.head())
+
+# Show number of rows and columns
+print("\nShape of the dataset (rows, columns):")
+print(data.shape)
+
+# Show column names
+print("\nColumn names in the dataset:")
+print(data.columns)
+
+# Show summary of dataset (data types, non-null values)
+print("\nInfo about the dataset:")
+print(data.info())
+
+# Show summary statistics for numeric columns
+print("\nSummary statistics of numeric columns:")
+print(data.describe())
+
+# Check for missing values
+print("\nMissing values in each column:")
+print(data.isnull().sum())

@@ -1,0 +1,38 @@
+# ----------------------------
+# Task: Multivariate Analysis
+# ----------------------------
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Correlation heatmap for numeric columns
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+plt.figure(figsize=(12,8))
+sns.heatmap(data[numeric_cols].corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap of Numeric Columns')
+plt.show()
+
+# 2. Pairplot (scatter plots for all numeric columns with histograms)
+sns.pairplot(data[numeric_cols])
+plt.show()
+
+# 3. Categorical vs Numeric with Hue → Boxplots
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+
+# Example: choose a categorical column to see numeric distribution by another categorical
+if len(categorical_cols) >= 1:
+    cat_col = categorical_cols[0]  # You can change as needed
+    for num_col in numeric_cols:
+        plt.figure(figsize=(8,4))
+        sns.boxplot(x=data[cat_col], y=data[num_col], hue=data[categorical_cols[1]] if len(categorical_cols)>1 else None)
+        plt.title(f'{num_col} by {cat_col} with Hue')
+        plt.xticks(rotation=45)
+        plt.show()
+
+# 4. Heatmap for categorical vs categorical using pivot table
+if len(categorical_cols) >= 2:
+    ct = pd.crosstab(data[categorical_cols[0]], data[categorical_cols[1]])
+    plt.figure(figsize=(10,6))
+    sns.heatmap(ct, annot=True, fmt='d', cmap='YlGnBu')
+    plt.title(f'Heatmap of {categorical_cols[0]} vs {categorical_cols[1]}')
+    plt.show()

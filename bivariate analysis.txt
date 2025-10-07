@@ -1,0 +1,48 @@
+# ----------------------------
+# Task: Bivariate Analysis
+# ----------------------------
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Numeric vs Numeric → Scatter plots & correlation
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+
+# Correlation heatmap
+plt.figure(figsize=(12,8))
+sns.heatmap(data[numeric_cols].corr(), annot=True, cmap='coolwarm')
+plt.title('Correlation Heatmap of Numeric Columns')
+plt.show()
+
+# Scatter plots for each pair of numeric columns (optional if too many)
+for i in range(len(numeric_cols)):
+    for j in range(i+1, len(numeric_cols)):
+        plt.figure(figsize=(6,4))
+        sns.scatterplot(x=data[numeric_cols[i]], y=data[numeric_cols[j]])
+        plt.title(f'{numeric_cols[i]} vs {numeric_cols[j]}')
+        plt.show()
+
+# 2. Categorical vs Numeric → Boxplots
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+
+for cat_col in categorical_cols:
+    for num_col in numeric_cols:
+        plt.figure(figsize=(8,4))
+        sns.boxplot(x=data[cat_col], y=data[num_col])
+        plt.title(f'{num_col} by {cat_col}')
+        plt.xticks(rotation=45)
+        plt.show()
+
+# 3. Categorical vs Categorical → Cross-tabulation & Count plots
+for i in range(len(categorical_cols)):
+    for j in range(i+1, len(categorical_cols)):
+        ct = pd.crosstab(data[categorical_cols[i]], data[categorical_cols[j]])
+        print(f'\nCross-tabulation between {categorical_cols[i]} and {categorical_cols[j]}:')
+        print(ct)
+        
+        # Optional stacked bar plot
+        ct.plot(kind='bar', stacked=True, figsize=(10,5))
+        plt.title(f'{categorical_cols[i]} vs {categorical_cols[j]}')
+        plt.xlabel(categorical_cols[i])
+        plt.ylabel('Count')
+        plt.show()

@@ -1,0 +1,21 @@
+# ----------------------------
+# Task: Handle Missing Values
+# ----------------------------
+
+# Check missing values
+print("Missing values in each column before handling:")
+print(data.isnull().sum())
+
+# 1. Fill numeric columns with mean
+numeric_cols = data.select_dtypes(include=['int64', 'float64']).columns
+for col in numeric_cols:
+    data[col] = data[col].fillna(data[col].mean())
+
+# 2. Fill categorical columns with mode
+categorical_cols = data.select_dtypes(include=['object', 'category']).columns
+for col in categorical_cols:
+    data[col] = data[col].fillna(data[col].mode()[0])
+
+# Check missing values after handling
+print("\nMissing values in each column after handling:")
+print(data.isnull().sum())
